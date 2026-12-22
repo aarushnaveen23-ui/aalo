@@ -1,10 +1,21 @@
 # 🥔 ALOO — Potato AI
 
-This branch contains the **ALOO conversion patch** for the original ITACHI desktop-assistant source.
+This repository contains the original Windows assistant source archive and an ALOO / Potato-style conversion patch set.
 
-- [Download ALOO-POTATO-PATCH.zip](./ALOO-POTATO-PATCH.zip)
-- [Read conversion status](./ALOO-CONVERSION-STATUS.md)
+## Start here
+- Read [`ALOO-POTATO/README.md`](ALOO-POTATO/README.md) for the project overview.
+- Read [`ALOO-POTATO/docs/ALOO_CONVERSION_STATUS.md`](ALOO-POTATO/docs/ALOO_CONVERSION_STATUS.md) for what is implemented and what remains.
+- The original source archive is [`ITACHI-main (1).zip`](ITACHI-main%20(1).zip). It is kept unchanged.
 
-The patch includes the full updated versions of the source files it changes and an `apply-aloo-patch.ps1` script. Run the script locally with the original ZIP to produce `ALOO-POTATO-source.zip`.
+## Prepare the ALOO source on Windows
+From the repository root, run this in PowerShell:
 
-**Important:** this is still a Windows desktop assistant/overlay, not yet a complete desktop OS. The custom taskbar/Start menu, local account login, full file-manager UI, and integrated animated mascot remain future work. Main branch and the original uploaded ZIP are unchanged.
+```powershell
+.\ALOO-POTATO\BUILD_ALOO_SOURCE.ps1
+```
+
+The script extracts the original ZIP into `ALOO-POTATO\build-source\ITACHI-main` and overlays the ALOO patch files. It does not overwrite the uploaded ZIP.
+
+The conversion branch currently adds the ALOO and KADWA ALOO personalities, Gemini-only hosted AI, the existing local Gemma/llama.cpp fallback, ALOO voice wake-word work, warm Potato styling and a simple potato mascot. A separate in-app local login and full custom desktop/taskbar shell remain follow-up work.
+
+PC actions remain permission-gated. This is a Windows desktop assistant/overlay, not a replacement Windows operating system. The branch has not yet been built on Windows.
