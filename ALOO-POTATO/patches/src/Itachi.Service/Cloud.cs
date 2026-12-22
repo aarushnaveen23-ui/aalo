@@ -15,7 +15,8 @@ public sealed record Provider(string Id, string Name, string Base, string KeyPag
     public static readonly Provider[] All =
     [
         new("gemini", "Google Gemini", "https://generativelanguage.googleapis.com/v1beta/openai", "https://aistudio.google.com/apikey", "Gemini is the only supported online AI provider for ALOO."),
-    ];    public static Provider? Of(string? id) => All.FirstOrDefault(p => p.Id == id);
+    ];
+    public static Provider? Of(string? id) => All.FirstOrDefault(p => p.Id == id);
     /// <summary>The name its key is stored under.</summary>
     public string Secret => Id == "gemini" ? "gemini" : "ai." + Id;
 }

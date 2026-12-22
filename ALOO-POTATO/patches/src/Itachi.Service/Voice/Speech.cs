@@ -50,9 +50,9 @@ public sealed class Ears : IDisposable
     {
         var known = File.ReadLines(Where.Kws("tokens.txt")).Select(l => l.Split(' ')[0]).ToHashSet();
         // Taken from what this model really hears across 15 voices, not from how the name is spelled.
-        string[] say = ["▁IT A CH I", "▁IT ▁A R CH I", "▁IT ▁A R CH I E", "▁IT ▁A R CH Y", "▁IT ' S ▁A R CH I", "▁IT AL CH I", "▁IT ▁TA CH I", "▁IT ▁TA UGH T CH Y", "▁IT ▁TA UGH T ▁YOU", "▁IT AL TI", "▁IT ▁A R G Y", "▁IT ▁TA UN CH Y", "▁IT ▁A CH I", "▁AT TA CH I", "▁AT TA CH Y", "▁AT TA CH E", "▁HE Y ▁AT TA CH I", "▁HE Y ▁IT ▁A R CH I", "▁E T A CH I", "▁IT ▁DA R K I",
-            "▁JA V AS", "▁JA R VI S", "▁JA R V IS", "▁JA R V I S", "▁JA V AS T", "▁JA D A VI CE", "▁JE DI VI S", "▁JE T ▁OF ▁HIS", "▁JU D A VI CE", "▁HE Y ▁JA V AS", "▁HE Y ▁JA R VI S", "▁PA Y ▁JA V AS", "▁PA Y ▁JA R VI S"];
-        return string.Join('\\n', say.Where(s => s.Split(' ').All(known.Contains)).Select(s => s + " @ALOO"));
+        // Candidate pronunciations for ALOO. Unsupported token sequences are filtered against the installed KWS vocabulary.
+        string[] say = ["▁A L OO", "▁AL OO", "▁A ▁L OO", "▁A L U", "▁A ▁L U", "▁AA LOO", "▁AH L OO", "▁A LU", "▁HE Y ▁A L OO", "▁HE Y ▁AL OO", "▁HEY ▁A L OO", "▁HEL LO ▁A L OO"];
+        return string.Join('\n', say.Where(s => s.Split(' ').All(known.Contains)).Select(s => s + " @ALOO"));
     }
 
     public void Hear(float[] frame)
@@ -131,7 +131,7 @@ public sealed class Whisper(Settings settings) : IDisposable
     public static string Tidy(string t)
     {
         t = Regex.Replace(t, @"\[[^\]]*\]|\([^)]*\)|♪", "").ReplaceLineEndings(" "); t = Regex.Replace(t, @"\s+", " ").Trim(); if (Regex.IsMatch(t, @"^(thank you( for watching| very much)?|thanks for watching|bye|you|\.+|please subscribe.*|subtitles by.*|धन्यवाद|सब्सक्राइब.*)[.! ।]*$", RegexOptions.IgnoreCase)) return "";
-        t = Regex.Replace(t, @"\b(jarvis|jarviz|jarvish)\b", "ALOO", RegexOptions.IgnoreCase);
+        t = Regex.Replace(t, @"\b(a+l+u?o+|a?loo)\b|आलू", "ALOO", RegexOptions.IgnoreCase);
         return Regex.Replace(t, @"\b(a+l+u?o+|a?loo)\b|आलू", "ALOO", RegexOptions.IgnoreCase);
     }
     public void Trim(TimeSpan idle) { if (Running && Environment.TickCount64 - _used > idle.TotalMilliseconds) Stop(); }
